@@ -1,0 +1,136 @@
+standard
+***Report Model: sonar_b7_top Device: EG4S20BG256***
+
+IO Statistics
+#IO                        44   out of    188   23.40%
+  #input                   13
+  #output                  23
+  #inout                    8
+
+Utilization Statistics
+#lut                    15037   out of  19600   76.72%
+#reg                     7874   out of  19600   40.17%
+#le                     15940
+  #lut only              8066   out of  15940   50.60%
+  #reg only               903   out of  15940    5.66%
+  #lut&reg               6971   out of  15940   43.73%
+#bram                      29   out of     64   45.31%
+  #bram9k                  29
+  #fifo9k                   0
+#bram32k                    0   out of     16    0.00%
+#dsp                       26   out of     29   89.66%
+#pad                       44   out of    188   23.40%
+  #ireg                    12
+  #oreg                    21
+  #treg                     0
+#pll                        0   out of      4    0.00%
+#gclk                       0   out of     16    0.00%
+
+
+Detailed IO Report
+
+    Name       Direction    Location    IOStandard    IOType    DriveStrength    PullType    PackReg  
+     clk         INPUT         R7        LVCMOS33      PAD           N/A           NONE       NONE    
+   key1_n        INPUT         A2        LVCMOS33      PAD           N/A          PULLUP      NONE    
+   key2_n        INPUT         B2        LVCMOS33      PAD           N/A          PULLUP      NONE    
+   key3_n        INPUT         B1        LVCMOS33      PAD           N/A          PULLUP      NONE    
+   key4_n        INPUT         C1        LVCMOS33      PAD           N/A          PULLUP      NONE    
+  link_cs_n      INPUT         L3        LVCMOS33      PAD           N/A          PULLUP      IREG    
+  link_mosi      INPUT         N3        LVCMOS33      PAD           N/A          PULLUP      IREG    
+  link_sclk      INPUT         P4        LVCMOS33      PAD           N/A         PULLDOWN     IREG    
+   mic_sd        INPUT        H13        LVCMOS33      PAD           N/A         PULLDOWN     IREG    
+     sw1         INPUT         C8        LVCMOS33      PAD           N/A          PULLUP      IREG    
+     sw2         INPUT         C7        LVCMOS33      PAD           N/A          PULLUP      IREG    
+     sw3         INPUT         C6        LVCMOS33      PAD           N/A          PULLUP      IREG    
+     sw4         INPUT         C5        LVCMOS33      PAD           N/A          PULLUP      IREG    
+  dig_n[7]      OUTPUT        F16        LVCMOS33      PAD            8            NONE       OREG    
+  dig_n[6]      OUTPUT        E16        LVCMOS33      PAD            8            NONE       OREG    
+  dig_n[5]      OUTPUT        E12        LVCMOS33      PAD            8            NONE       OREG    
+  dig_n[4]      OUTPUT        E10        LVCMOS33      PAD            8            NONE       OREG    
+  dig_n[3]      OUTPUT        C13        LVCMOS33      PAD            8            NONE       OREG    
+  dig_n[2]      OUTPUT        F10        LVCMOS33      PAD            8            NONE       OREG    
+  dig_n[1]      OUTPUT        E11        LVCMOS33      PAD            8            NONE       OREG    
+  dig_n[0]      OUTPUT        D11        LVCMOS33      PAD            8            NONE       OREG    
+   led[3]       OUTPUT        B12        LVCMOS33      PAD            8            NONE       NONE    
+   led[2]       OUTPUT        C10        LVCMOS33      PAD            8            NONE       NONE    
+   led[1]       OUTPUT         A3        LVCMOS33      PAD            8            NONE       OREG    
+   led[0]       OUTPUT         A4        LVCMOS33      PAD            8            NONE       OREG    
+  link_miso     OUTPUT         M3        LVCMOS33      PAD            8            NONE       OREG    
+   mic_sck      OUTPUT        D14        LVCMOS33      PAD            8            NONE       OREG    
+   mic_ws       OUTPUT        G12        LVCMOS33      PAD            8            NONE       OREG    
+  seg_n[7]      OUTPUT         A6        LVCMOS33      PAD            8            NONE       OREG    
+  seg_n[6]      OUTPUT         A7        LVCMOS33      PAD            8            NONE       OREG    
+  seg_n[5]      OUTPUT         A8        LVCMOS33      PAD            8            NONE       OREG    
+  seg_n[4]      OUTPUT         B5        LVCMOS33      PAD            8            NONE       OREG    
+  seg_n[3]      OUTPUT         A5        LVCMOS33      PAD            8            NONE       OREG    
+  seg_n[2]      OUTPUT         B6        LVCMOS33      PAD            8            NONE       OREG    
+  seg_n[1]      OUTPUT        C16        LVCMOS33      PAD            8            NONE       OREG    
+  seg_n[0]      OUTPUT        C15        LVCMOS33      PAD            8            NONE       OREG    
+    kp[7]        INOUT        K16        LVCMOS33      PAD            4           PULLUP      NONE    
+    kp[6]        INOUT        H15        LVCMOS33      PAD            4           PULLUP      NONE    
+    kp[5]        INOUT        K15        LVCMOS33      PAD            4           PULLUP      NONE    
+    kp[4]        INOUT        G16        LVCMOS33      PAD            4           PULLUP      NONE    
+    kp[3]        INOUT        F14        LVCMOS33      PAD            4           PULLUP      IREG    
+    kp[2]        INOUT        D16        LVCMOS33      PAD            4           PULLUP      IREG    
+    kp[1]        INOUT        L10        LVCMOS33      PAD            4           PULLUP      IREG    
+    kp[0]        INOUT        M14        LVCMOS33      PAD            4           PULLUP      IREG    
+
+Report Clock Domain Luts:
+
+------------------------------------------------------------------------------------------------------------
+  Index   |  Name   |  Frequency   |  LUT As Logic   |  LUT As Shifter   |  LUT As Dram   |  BRAM   |  DSP
+------------------------------------------------------------------------------------------------------------
+  #1      |  clk    |  50MHz       |  7174           |  0                |  59            |  29     |  26
+------------------------------------------------------------------------------------------------------------
+
+Clock Resource Statistics
+Index     ClockNet     Type               DriverType         Driver          Fanout
+#1        clk_dup_1    Global             io                 clk_syn_2.di    5074
+
+Report Hierarchy Area:
++---------------------------------------------------------------------------------------+
+|Instance      |Module            |le      |lut     |ripple  |seq     |bram    |dsp     |
++---------------------------------------------------------------------------------------+
+|top           |sonar_b7_top      |15940   |12928   |2109    |7907    |29      |26      |
+|  u_ana       |sonar_analyzer4   |4522    |3350    |752     |2555    |15      |20      |
+|    u_db      |sonar_dbcode      |193     |173     |19      |98      |1       |1       |
+|      u_lut   |sonar_rom_log2    |0       |0       |0       |0       |1       |0       |
+|    u_div     |sonar_div39       |113     |95      |10      |89      |0       |0       |
+|    u_fft     |sonar_fft512      |1026    |799     |227     |364     |5       |8       |
+|      u_tw    |sonar_rom_twiddle |0       |0       |0       |0       |2       |0       |
+|    u_fir     |sonar_rom_fir     |0       |0       |0       |0       |1       |0       |
+|    u_hann    |sonar_rom_hann    |0       |0       |0       |0       |1       |0       |
+|    u_sq      |sonar_isqrt32     |100     |82      |5       |86      |0       |0       |
+|  u_game      |sonar_game8       |3026    |2608    |309     |948     |0       |1       |
+|    u_draw    |sonar_game5_tab   |1       |1       |0       |0       |0       |0       |
+|  u_judge     |mic_judge         |207     |117     |51      |102     |0       |0       |
+|  u_keys      |sonar_keys5       |263     |213     |50      |115     |0       |0       |
+|  u_kp        |sonar_kp_scan     |167     |161     |6       |56      |0       |0       |
+|  u_link      |link5_slave_b     |1275    |1035    |138     |895     |1       |0       |
+|    u_ram     |link_ram256x16    |0       |0       |0       |0       |1       |0       |
+|  u_mbcd      |mic_bcd5          |69      |69      |0       |58      |0       |0       |
+|  u_mic_front |mic_front         |831     |567     |238     |296     |5       |2       |
+|    u_ram     |link_ram256x16    |0       |0       |0       |0       |1       |0       |
+|  u_mic_rx    |mic_i2s_rx        |152     |119     |27      |96      |0       |0       |
+|  u_msel      |mic_src_sel       |75      |63      |12      |44      |0       |0       |
+|  u_pitch     |mic_pitch_core    |902     |645     |243     |253     |3       |1       |
+|  u_pl        |sonar_payload5    |1742    |1609    |90      |958     |1       |2       |
+|  u_seg       |b_seg7_scan       |34      |34      |0       |15      |0       |0       |
+|  u_ui        |sonar_ui7         |1530    |1404    |38      |889     |4       |0       |
+|    u_rom     |sonar_text7_rom   |0       |0       |0       |0       |4       |0       |
+|    u_sta     |sonar_text7_start |48      |48      |0       |0       |0       |0       |
++---------------------------------------------------------------------------------------+
+
+
+DataNet Average Fanout:
+
+   Index     Fanout     Nets   
+    #1          1       12388  
+    #2          2       3388   
+    #3          3       1499   
+    #4          4        845   
+    #5        5-10      1438   
+    #6        11-50      744   
+    #7       51-100      102   
+    #8       101-500      2    
+  Average     2.91             

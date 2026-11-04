@@ -1,0 +1,1414 @@
+Created by          : Tang Dynasty v6.2.168116
+                    : Copyright (c) 2012-2025 Anlogic Inc.
+Generated           : Sun Nov  1 22:50:35 2026
+
+Top Model           : sonar_b7_top
+Device              : EG4S20BG256
+Speed               : NA
+STA coverage        : 99.97%
+Constraint File     : E:/Competition/嵌入式安陆/比赛作品/任务11-S8-候选b13/工程B_final/constraints/sonar_b.sdc;
+Confidence          : Routed
+Check Corner        : Both (Slow and Fast)
+CRPR Enabled        : Yes
+Report Scheme       : 10 end point(s) per path group, 1 path(s) per end point
+
+
+Check Status
+-------------
+
+Corner   | Max      Min     
+------------------------------------
+Slow     | yes      yes     
+Fast     | yes      yes     
+
+
+Timing Status
+--------------------
+	SWNS: 1.139ns, STNS: 0.000ns
+	HWNS: 0.022ns, HTNS: 0.000ns
+	Period Check WNS: 16.600ns
+
+
+Clock Summary
+--------------------
+
+       Clock-Id:       C-Freq       Fanout   Clock-Name
+--------------------------------------------------------------------------------
+           clk0:       50.000         5074   clk
+--------------------------------------------------------------------------------
+
+       Name            Type         Rise(ns)   Fall(ns)          C-Period(ns)     C-Freq(MHz)          R-Period(ns)     R-Freq(MHz)         SWNS(ns)   STNS(ns)         HWNS(ns)   HTNS(ns)         Skew(ns)           Fanout        Max-Level        CC-From    CC-To
+       clk0           local            0.000     10.000                20.000          50.000                18.861          53.019            1.139      0.000            0.022      0.000            0.480             5074               17             no       no
+
+Notes
+----------
+C-Period  :  constraint period
+C-Freq    :  constraint freq
+R-Period  :  report min period
+R-Freq    :  report fmax
+CC-From   :  has path(s) from cross-domain clock
+CC-To     :  has path(s) to cross-domain clock
+
+
+*   Clock R-Period data only takes intra-clock timing. SWNS/STNS/HWNS/HTNS take both intra-clock and inter-clock timing.
+*   If there is mismatch between R-Period and SWNS, check inter-clock timing of this clock as capture clock.
+*   SWNS/STNS/HWNS/HTNS of timing exception (SMCP/SMD) only counted in global Timing Status, not counted in Clock Summary.
+
+Intra clock domain timing
+--------------------------------------------------
+
+----------------------------------------------------------------------------------------------------
+Path Group     :     clk -> clk
+Type           :     Self
+From Clock     :     clk
+To Clock       :     clk
+Min Period     :     18.861ns
+Fmax           :     53.019MHz
+
+Statistics:
+Max            : SWNS      1.139ns, STNS      0.000ns,         0 Viol Endpoints,     16571 Total Endpoints,    240458 Paths Analyzed
+Min            : HWNS      0.022ns, HTNS      0.000ns,         0 Viol Endpoints,     16571 Total Endpoints,    240458 Paths Analyzed
+----------------------------------------------------------------------------------------------------
+
+Max Paths
+----------------------------------------------------------------------------------------------------
+Slack               : 1.139ns
+Begin Point         : u_game/pz_q_reg_syn_19.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : u_game/m_auto_reg_syn_20.mi[0] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk rising@20.000ns - clk rising@0.000ns }
+Data Path Delay     : 18.581ns (cell 5.790ns (31%), net 12.791ns (69%))
+Clock Skew          : 0.064ns
+Logic Level         : 14 ( LUT4=7  LUT5=4  LUT3=2  LUT2=1 )
+Max Fanout          : 13
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.660          1.660          pin: clk_syn_2.di
+net (fo=5074)                           2.062          3.722          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_game/pz_q_reg_syn_19.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x028y039z0          0.146    r     3.868          pin: u_game/pz_q_reg_syn_19.q[0]
+net (fo=13)                             0.671          4.539          net: u_game/rs[0],  rtl/sonar_game8.v(387)
+                                                                      pin: u_game/rs_reg[1]_syn_30.b[0]
+LUT3                x028y040z3          0.431    f     4.970       1  pin: u_game/rs_reg[1]_syn_30.f[0]
+net (fo=6)                              1.100          6.070          net: u_game/mute_pz,  rtl/sonar_game8.v(423)
+                                                                      pin: u_game/row_tid_b[22]_syn_454.b[0]
+LUT4                x029y044z1          0.333    f     6.403       2  pin: u_game/row_tid_b[22]_syn_454.f[0]
+net (fo=8)                              2.025          8.428          net: u_game/gst_reg[2]_syn_80,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_692.b[0]
+LUT5                x026y048z2          0.431    f     8.859       3  pin: u_game/gst_reg[2]_syn_692.f[0]
+net (fo=3)                              0.676          9.535          net: u_game/d_fa_b[9]_syn_2,  NOFILE(0)
+                                                                      pin: u_game/gst_reg[2]_syn_1003.d[0]
+LUT2                x023y046z0          0.205    r     9.740       4  pin: u_game/gst_reg[2]_syn_1003.f[0]
+net (fo=2)                              0.515         10.255          net: u_game/gst_reg[2]_syn_378,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[0]_syn_258.a[0]
+LUT4                x025y045z3          0.424    f    10.679       5  pin: u_game/gst_reg[0]_syn_258.f[0]
+net (fo=1)                              0.606         11.285          net: u_game/gst_reg[2]_syn_408,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_995.b[1]
+LUT3                x028y044z3          0.431    f    11.716       6  pin: u_game/gst_reg[2]_syn_995.f[1]
+net (fo=1)                              0.456         12.172          net: u_game/gst_reg[2]_syn_418,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_998.a[0]
+LUT4                x026y043z0          0.408    f    12.580       7  pin: u_game/gst_reg[2]_syn_998.f[0]
+net (fo=3)                              0.757         13.337          net: u_game/gst_reg[2]_syn_424,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_829.a[1]
+LUT5                x027y041z0          0.618    f    13.955       8  pin: u_game/gst_reg[2]_syn_829.fx[0]
+net (fo=5)                              1.226         15.181          net: u_game/gst_reg[2]_syn_433,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_897.a[1]
+LUT4                x031y039z2          0.424    f    15.605       9  pin: u_game/gst_reg[2]_syn_897.f[1]
+net (fo=4)                              0.689         16.294          net: u_game/gst_reg[2]_syn_437,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_904.d[1]
+LUT4                x034y037z3          0.262    r    16.556      10  pin: u_game/gst_reg[2]_syn_904.f[1]
+net (fo=4)                              0.471         17.027          net: u_game/mux1068_syn_11,  rtl/sonar_game8.v(1161)
+                                                                      pin: u_game/gst_reg[2]_syn_924.d[1]
+LUT4                x033y038z3          0.262    r    17.289      11  pin: u_game/gst_reg[2]_syn_924.f[1]
+net (fo=2)                              0.738         18.027          net: u_game/gst_reg[2]_syn_453,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_924.a[0]
+LUT4                x033y038z3          0.424    f    18.451      12  pin: u_game/gst_reg[2]_syn_924.f[0]
+net (fo=1)                              0.367         18.818          net: u_game/gst_reg[2]_syn_455,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_770.a[1]
+LUT5                x031y038z2          0.424    f    19.242      13  pin: u_game/gst_reg[2]_syn_770.f[1]
+net (fo=7)                              1.465         20.707          net: u_game/gst_reg[2]_syn_457,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/msg_reg[0]_syn_36.a[0]
+LUT5                x033y041z2          0.424    f    21.131      14  pin: u_game/msg_reg[0]_syn_36.f[0]
+net (fo=7)                              1.029         22.160          net: u_game/gst_reg[2]_syn_2,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/m_auto_reg_syn_20.mi[0]
+reg                 x029y048z2          0.143    r    22.303          net: u_game/gst[2]_dup_418,  rtl/sonar_game8.v(276)
+--------------------------------------------------------------------  ---------------
+Arrival                                               22.303               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.493          1.493          pin: clk_syn_2.di
+net (fo=5074)                           1.853          3.346          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_game/m_auto_reg_syn_20.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.312         23.442               
+--------------------------------------------------------------------  ---------------
+Required                                              23.442               
+--------------------------------------------------------------------  ---------------
+Slack                                                  1.139               
+
+Slack               : 1.327ns
+Begin Point         : u_game/pz_q_reg_syn_19.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : u_game/m_auto_reg_syn_18.mi[0] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk rising@20.000ns - clk rising@0.000ns }
+Data Path Delay     : 18.393ns (cell 5.790ns (31%), net 12.603ns (69%))
+Clock Skew          : 0.064ns
+Logic Level         : 14 ( LUT4=7  LUT5=4  LUT3=2  LUT2=1 )
+Max Fanout          : 13
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.660          1.660          pin: clk_syn_2.di
+net (fo=5074)                           2.062          3.722          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_game/pz_q_reg_syn_19.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x028y039z0          0.146    r     3.868          pin: u_game/pz_q_reg_syn_19.q[0]
+net (fo=13)                             0.671          4.539          net: u_game/rs[0],  rtl/sonar_game8.v(387)
+                                                                      pin: u_game/rs_reg[1]_syn_30.b[0]
+LUT3                x028y040z3          0.431    f     4.970       1  pin: u_game/rs_reg[1]_syn_30.f[0]
+net (fo=6)                              1.100          6.070          net: u_game/mute_pz,  rtl/sonar_game8.v(423)
+                                                                      pin: u_game/row_tid_b[22]_syn_454.b[0]
+LUT4                x029y044z1          0.333    f     6.403       2  pin: u_game/row_tid_b[22]_syn_454.f[0]
+net (fo=8)                              2.025          8.428          net: u_game/gst_reg[2]_syn_80,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_692.b[0]
+LUT5                x026y048z2          0.431    f     8.859       3  pin: u_game/gst_reg[2]_syn_692.f[0]
+net (fo=3)                              0.676          9.535          net: u_game/d_fa_b[9]_syn_2,  NOFILE(0)
+                                                                      pin: u_game/gst_reg[2]_syn_1003.d[0]
+LUT2                x023y046z0          0.205    r     9.740       4  pin: u_game/gst_reg[2]_syn_1003.f[0]
+net (fo=2)                              0.515         10.255          net: u_game/gst_reg[2]_syn_378,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[0]_syn_258.a[0]
+LUT4                x025y045z3          0.424    f    10.679       5  pin: u_game/gst_reg[0]_syn_258.f[0]
+net (fo=1)                              0.606         11.285          net: u_game/gst_reg[2]_syn_408,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_995.b[1]
+LUT3                x028y044z3          0.431    f    11.716       6  pin: u_game/gst_reg[2]_syn_995.f[1]
+net (fo=1)                              0.456         12.172          net: u_game/gst_reg[2]_syn_418,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_998.a[0]
+LUT4                x026y043z0          0.408    f    12.580       7  pin: u_game/gst_reg[2]_syn_998.f[0]
+net (fo=3)                              0.757         13.337          net: u_game/gst_reg[2]_syn_424,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_829.a[1]
+LUT5                x027y041z0          0.618    f    13.955       8  pin: u_game/gst_reg[2]_syn_829.fx[0]
+net (fo=5)                              1.226         15.181          net: u_game/gst_reg[2]_syn_433,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_897.a[1]
+LUT4                x031y039z2          0.424    f    15.605       9  pin: u_game/gst_reg[2]_syn_897.f[1]
+net (fo=4)                              0.689         16.294          net: u_game/gst_reg[2]_syn_437,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_904.d[1]
+LUT4                x034y037z3          0.262    r    16.556      10  pin: u_game/gst_reg[2]_syn_904.f[1]
+net (fo=4)                              0.471         17.027          net: u_game/mux1068_syn_11,  rtl/sonar_game8.v(1161)
+                                                                      pin: u_game/gst_reg[2]_syn_924.d[1]
+LUT4                x033y038z3          0.262    r    17.289      11  pin: u_game/gst_reg[2]_syn_924.f[1]
+net (fo=2)                              0.738         18.027          net: u_game/gst_reg[2]_syn_453,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_924.a[0]
+LUT4                x033y038z3          0.424    f    18.451      12  pin: u_game/gst_reg[2]_syn_924.f[0]
+net (fo=1)                              0.367         18.818          net: u_game/gst_reg[2]_syn_455,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_770.a[1]
+LUT5                x031y038z2          0.424    f    19.242      13  pin: u_game/gst_reg[2]_syn_770.f[1]
+net (fo=7)                              1.465         20.707          net: u_game/gst_reg[2]_syn_457,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/msg_reg[0]_syn_36.a[0]
+LUT5                x033y041z2          0.424    f    21.131      14  pin: u_game/msg_reg[0]_syn_36.f[0]
+net (fo=7)                              0.841         21.972          net: u_game/gst_reg[2]_syn_2,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/m_auto_reg_syn_18.mi[0]
+reg                 x031y037z3          0.143    r    22.115          net: u_game/gst[2]_dup_421,  rtl/sonar_game8.v(276)
+--------------------------------------------------------------------  ---------------
+Arrival                                               22.115               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.493          1.493          pin: clk_syn_2.di
+net (fo=5074)                           1.853          3.346          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_game/m_auto_reg_syn_18.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.312         23.442               
+--------------------------------------------------------------------  ---------------
+Required                                              23.442               
+--------------------------------------------------------------------  ---------------
+Slack                                                  1.327               
+
+Slack               : 1.543ns
+Begin Point         : u_game/pz_q_reg_syn_19.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : u_game/m_auto_reg_syn_17.mi[0] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk rising@20.000ns - clk rising@0.000ns }
+Data Path Delay     : 18.177ns (cell 5.790ns (31%), net 12.387ns (69%))
+Clock Skew          : 0.064ns
+Logic Level         : 14 ( LUT4=7  LUT5=4  LUT3=2  LUT2=1 )
+Max Fanout          : 13
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.660          1.660          pin: clk_syn_2.di
+net (fo=5074)                           2.062          3.722          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_game/pz_q_reg_syn_19.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x028y039z0          0.146    r     3.868          pin: u_game/pz_q_reg_syn_19.q[0]
+net (fo=13)                             0.671          4.539          net: u_game/rs[0],  rtl/sonar_game8.v(387)
+                                                                      pin: u_game/rs_reg[1]_syn_30.b[0]
+LUT3                x028y040z3          0.431    f     4.970       1  pin: u_game/rs_reg[1]_syn_30.f[0]
+net (fo=6)                              1.100          6.070          net: u_game/mute_pz,  rtl/sonar_game8.v(423)
+                                                                      pin: u_game/row_tid_b[22]_syn_454.b[0]
+LUT4                x029y044z1          0.333    f     6.403       2  pin: u_game/row_tid_b[22]_syn_454.f[0]
+net (fo=8)                              2.025          8.428          net: u_game/gst_reg[2]_syn_80,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_692.b[0]
+LUT5                x026y048z2          0.431    f     8.859       3  pin: u_game/gst_reg[2]_syn_692.f[0]
+net (fo=3)                              0.676          9.535          net: u_game/d_fa_b[9]_syn_2,  NOFILE(0)
+                                                                      pin: u_game/gst_reg[2]_syn_1003.d[0]
+LUT2                x023y046z0          0.205    r     9.740       4  pin: u_game/gst_reg[2]_syn_1003.f[0]
+net (fo=2)                              0.515         10.255          net: u_game/gst_reg[2]_syn_378,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[0]_syn_258.a[0]
+LUT4                x025y045z3          0.424    f    10.679       5  pin: u_game/gst_reg[0]_syn_258.f[0]
+net (fo=1)                              0.606         11.285          net: u_game/gst_reg[2]_syn_408,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_995.b[1]
+LUT3                x028y044z3          0.431    f    11.716       6  pin: u_game/gst_reg[2]_syn_995.f[1]
+net (fo=1)                              0.456         12.172          net: u_game/gst_reg[2]_syn_418,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_998.a[0]
+LUT4                x026y043z0          0.408    f    12.580       7  pin: u_game/gst_reg[2]_syn_998.f[0]
+net (fo=3)                              0.757         13.337          net: u_game/gst_reg[2]_syn_424,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_829.a[1]
+LUT5                x027y041z0          0.618    f    13.955       8  pin: u_game/gst_reg[2]_syn_829.fx[0]
+net (fo=5)                              1.226         15.181          net: u_game/gst_reg[2]_syn_433,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_897.a[1]
+LUT4                x031y039z2          0.424    f    15.605       9  pin: u_game/gst_reg[2]_syn_897.f[1]
+net (fo=4)                              0.689         16.294          net: u_game/gst_reg[2]_syn_437,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_904.d[1]
+LUT4                x034y037z3          0.262    r    16.556      10  pin: u_game/gst_reg[2]_syn_904.f[1]
+net (fo=4)                              0.471         17.027          net: u_game/mux1068_syn_11,  rtl/sonar_game8.v(1161)
+                                                                      pin: u_game/gst_reg[2]_syn_924.d[1]
+LUT4                x033y038z3          0.262    r    17.289      11  pin: u_game/gst_reg[2]_syn_924.f[1]
+net (fo=2)                              0.738         18.027          net: u_game/gst_reg[2]_syn_453,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_924.a[0]
+LUT4                x033y038z3          0.424    f    18.451      12  pin: u_game/gst_reg[2]_syn_924.f[0]
+net (fo=1)                              0.367         18.818          net: u_game/gst_reg[2]_syn_455,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_770.a[1]
+LUT5                x031y038z2          0.424    f    19.242      13  pin: u_game/gst_reg[2]_syn_770.f[1]
+net (fo=7)                              1.465         20.707          net: u_game/gst_reg[2]_syn_457,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/msg_reg[0]_syn_36.a[0]
+LUT5                x033y041z2          0.424    f    21.131      14  pin: u_game/msg_reg[0]_syn_36.f[0]
+net (fo=7)                              0.625         21.756          net: u_game/gst_reg[2]_syn_2,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/m_auto_reg_syn_17.mi[0]
+reg                 x035y039z2          0.143    r    21.899          net: u_game/gst[2]_dup_420,  rtl/sonar_game8.v(276)
+--------------------------------------------------------------------  ---------------
+Arrival                                               21.899               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.493          1.493          pin: clk_syn_2.di
+net (fo=5074)                           1.853          3.346          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_game/m_auto_reg_syn_17.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.312         23.442               
+--------------------------------------------------------------------  ---------------
+Required                                              23.442               
+--------------------------------------------------------------------  ---------------
+Slack                                                  1.543               
+
+Slack               : 1.635ns
+Begin Point         : u_game/pz_q_reg_syn_19.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : u_game/m_auto_reg_syn_19.mi[0] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk rising@20.000ns - clk rising@0.000ns }
+Data Path Delay     : 18.085ns (cell 5.790ns (32%), net 12.295ns (68%))
+Clock Skew          : 0.064ns
+Logic Level         : 14 ( LUT4=7  LUT5=4  LUT3=2  LUT2=1 )
+Max Fanout          : 13
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.660          1.660          pin: clk_syn_2.di
+net (fo=5074)                           2.062          3.722          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_game/pz_q_reg_syn_19.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x028y039z0          0.146    r     3.868          pin: u_game/pz_q_reg_syn_19.q[0]
+net (fo=13)                             0.671          4.539          net: u_game/rs[0],  rtl/sonar_game8.v(387)
+                                                                      pin: u_game/rs_reg[1]_syn_30.b[0]
+LUT3                x028y040z3          0.431    f     4.970       1  pin: u_game/rs_reg[1]_syn_30.f[0]
+net (fo=6)                              1.100          6.070          net: u_game/mute_pz,  rtl/sonar_game8.v(423)
+                                                                      pin: u_game/row_tid_b[22]_syn_454.b[0]
+LUT4                x029y044z1          0.333    f     6.403       2  pin: u_game/row_tid_b[22]_syn_454.f[0]
+net (fo=8)                              2.025          8.428          net: u_game/gst_reg[2]_syn_80,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_692.b[0]
+LUT5                x026y048z2          0.431    f     8.859       3  pin: u_game/gst_reg[2]_syn_692.f[0]
+net (fo=3)                              0.676          9.535          net: u_game/d_fa_b[9]_syn_2,  NOFILE(0)
+                                                                      pin: u_game/gst_reg[2]_syn_1003.d[0]
+LUT2                x023y046z0          0.205    r     9.740       4  pin: u_game/gst_reg[2]_syn_1003.f[0]
+net (fo=2)                              0.515         10.255          net: u_game/gst_reg[2]_syn_378,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[0]_syn_258.a[0]
+LUT4                x025y045z3          0.424    f    10.679       5  pin: u_game/gst_reg[0]_syn_258.f[0]
+net (fo=1)                              0.606         11.285          net: u_game/gst_reg[2]_syn_408,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_995.b[1]
+LUT3                x028y044z3          0.431    f    11.716       6  pin: u_game/gst_reg[2]_syn_995.f[1]
+net (fo=1)                              0.456         12.172          net: u_game/gst_reg[2]_syn_418,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_998.a[0]
+LUT4                x026y043z0          0.408    f    12.580       7  pin: u_game/gst_reg[2]_syn_998.f[0]
+net (fo=3)                              0.757         13.337          net: u_game/gst_reg[2]_syn_424,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_829.a[1]
+LUT5                x027y041z0          0.618    f    13.955       8  pin: u_game/gst_reg[2]_syn_829.fx[0]
+net (fo=5)                              1.226         15.181          net: u_game/gst_reg[2]_syn_433,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_897.a[1]
+LUT4                x031y039z2          0.424    f    15.605       9  pin: u_game/gst_reg[2]_syn_897.f[1]
+net (fo=4)                              0.689         16.294          net: u_game/gst_reg[2]_syn_437,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_904.d[1]
+LUT4                x034y037z3          0.262    r    16.556      10  pin: u_game/gst_reg[2]_syn_904.f[1]
+net (fo=4)                              0.471         17.027          net: u_game/mux1068_syn_11,  rtl/sonar_game8.v(1161)
+                                                                      pin: u_game/gst_reg[2]_syn_924.d[1]
+LUT4                x033y038z3          0.262    r    17.289      11  pin: u_game/gst_reg[2]_syn_924.f[1]
+net (fo=2)                              0.738         18.027          net: u_game/gst_reg[2]_syn_453,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_924.a[0]
+LUT4                x033y038z3          0.424    f    18.451      12  pin: u_game/gst_reg[2]_syn_924.f[0]
+net (fo=1)                              0.367         18.818          net: u_game/gst_reg[2]_syn_455,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_770.a[1]
+LUT5                x031y038z2          0.424    f    19.242      13  pin: u_game/gst_reg[2]_syn_770.f[1]
+net (fo=7)                              1.465         20.707          net: u_game/gst_reg[2]_syn_457,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/msg_reg[0]_syn_36.a[0]
+LUT5                x033y041z2          0.424    f    21.131      14  pin: u_game/msg_reg[0]_syn_36.f[0]
+net (fo=7)                              0.533         21.664          net: u_game/gst_reg[2]_syn_2,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/m_auto_reg_syn_19.mi[0]
+reg                 x031y042z3          0.143    r    21.807          net: u_game/gst[2]_dup_422,  rtl/sonar_game8.v(276)
+--------------------------------------------------------------------  ---------------
+Arrival                                               21.807               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.493          1.493          pin: clk_syn_2.di
+net (fo=5074)                           1.853          3.346          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_game/m_auto_reg_syn_19.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.312         23.442               
+--------------------------------------------------------------------  ---------------
+Required                                              23.442               
+--------------------------------------------------------------------  ---------------
+Slack                                                  1.635               
+
+Slack               : 1.669ns
+Begin Point         : u_game/pz_q_reg_syn_19.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : u_game/tmr_reg[1]_syn_4.d[0] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk rising@20.000ns - clk rising@0.000ns }
+Data Path Delay     : 17.979ns (cell 5.774ns (32%), net 12.205ns (68%))
+Clock Skew          : 0.136ns
+Logic Level         : 15 ( LUT4=7  LUT5=3  LUT3=3  LUT2=2 )
+Max Fanout          : 13
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.660          1.660          pin: clk_syn_2.di
+net (fo=5074)                           2.062          3.722          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_game/pz_q_reg_syn_19.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x028y039z0          0.146    r     3.868          pin: u_game/pz_q_reg_syn_19.q[0]
+net (fo=13)                             0.671          4.539          net: u_game/rs[0],  rtl/sonar_game8.v(387)
+                                                                      pin: u_game/rs_reg[1]_syn_30.b[0]
+LUT3                x028y040z3          0.431    f     4.970       1  pin: u_game/rs_reg[1]_syn_30.f[0]
+net (fo=6)                              1.100          6.070          net: u_game/mute_pz,  rtl/sonar_game8.v(423)
+                                                                      pin: u_game/row_tid_b[22]_syn_454.b[0]
+LUT4                x029y044z1          0.333    f     6.403       2  pin: u_game/row_tid_b[22]_syn_454.f[0]
+net (fo=8)                              2.025          8.428          net: u_game/gst_reg[2]_syn_80,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_692.b[0]
+LUT5                x026y048z2          0.431    f     8.859       3  pin: u_game/gst_reg[2]_syn_692.f[0]
+net (fo=3)                              0.676          9.535          net: u_game/d_fa_b[9]_syn_2,  NOFILE(0)
+                                                                      pin: u_game/gst_reg[2]_syn_1003.d[0]
+LUT2                x023y046z0          0.205    r     9.740       4  pin: u_game/gst_reg[2]_syn_1003.f[0]
+net (fo=2)                              0.515         10.255          net: u_game/gst_reg[2]_syn_378,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[0]_syn_258.a[0]
+LUT4                x025y045z3          0.424    f    10.679       5  pin: u_game/gst_reg[0]_syn_258.f[0]
+net (fo=1)                              0.606         11.285          net: u_game/gst_reg[2]_syn_408,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_995.b[1]
+LUT3                x028y044z3          0.431    f    11.716       6  pin: u_game/gst_reg[2]_syn_995.f[1]
+net (fo=1)                              0.456         12.172          net: u_game/gst_reg[2]_syn_418,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_998.a[0]
+LUT4                x026y043z0          0.408    f    12.580       7  pin: u_game/gst_reg[2]_syn_998.f[0]
+net (fo=3)                              0.757         13.337          net: u_game/gst_reg[2]_syn_424,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_829.a[1]
+LUT5                x027y041z0          0.618    f    13.955       8  pin: u_game/gst_reg[2]_syn_829.fx[0]
+net (fo=5)                              1.226         15.181          net: u_game/gst_reg[2]_syn_433,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_897.a[1]
+LUT4                x031y039z2          0.424    f    15.605       9  pin: u_game/gst_reg[2]_syn_897.f[1]
+net (fo=4)                              0.689         16.294          net: u_game/gst_reg[2]_syn_437,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_904.d[1]
+LUT4                x034y037z3          0.262    r    16.556      10  pin: u_game/gst_reg[2]_syn_904.f[1]
+net (fo=4)                              0.750         17.306          net: u_game/mux1068_syn_11,  rtl/sonar_game8.v(1161)
+                                                                      pin: u_game/tmr_b[0]_syn_72.d[1]
+LUT3                x033y038z2          0.262    r    17.568      11  pin: u_game/tmr_b[0]_syn_72.f[1]
+net (fo=2)                              0.456         18.024          net: u_game/tmr_b[0]_syn_28,  NOFILE(0)
+                                                                      pin: u_game/tmr_b[0]_syn_74.d[1]
+LUT4                x033y035z1          0.205    r    18.229      12  pin: u_game/tmr_b[0]_syn_74.f[1]
+net (fo=3)                              0.814         19.043          net: u_game/tmr_b[0]_syn_32,  NOFILE(0)
+                                                                      pin: u_game/tmr_b[0]_syn_63.a[1]
+LUT5                x031y032z1          0.618    f    19.661      13  pin: u_game/tmr_b[0]_syn_63.fx[0]
+net (fo=2)                              1.008         20.669          net: u_game/tmr_b[0]_syn_34,  NOFILE(0)
+                                                                      pin: u_game/tmr_b[0]_syn_61.d[1]
+LUT4                x033y030z3          0.262    r    20.931      14  pin: u_game/tmr_b[0]_syn_61.f[1]
+net (fo=3)                              0.456         21.387          net: u_game/tmr_b[0]_syn_40,  NOFILE(0)
+                                                                      pin: u_game/tmr_reg[1]_syn_4.d[0]
+LUT2 (reg)          x033y030z1          0.314    r    21.701      15  net: u_game/tmr[0],  rtl/sonar_game8.v(377)
+--------------------------------------------------------------------  ---------------
+Arrival                                               21.701               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.493          1.493          pin: clk_syn_2.di
+net (fo=5074)                           1.853          3.346          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_game/tmr_reg[1]_syn_4.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.240         23.370               
+--------------------------------------------------------------------  ---------------
+Required                                              23.370               
+--------------------------------------------------------------------  ---------------
+Slack                                                  1.669               
+
+Slack               : 1.669ns
+Begin Point         : u_game/pz_q_reg_syn_19.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : u_game/tmr_reg[1]_syn_4.d[1] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk rising@20.000ns - clk rising@0.000ns }
+Data Path Delay     : 17.979ns (cell 5.774ns (32%), net 12.205ns (68%))
+Clock Skew          : 0.136ns
+Logic Level         : 15 ( LUT4=7  LUT5=3  LUT3=3  LUT2=2 )
+Max Fanout          : 13
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.660          1.660          pin: clk_syn_2.di
+net (fo=5074)                           2.062          3.722          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_game/pz_q_reg_syn_19.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x028y039z0          0.146    r     3.868          pin: u_game/pz_q_reg_syn_19.q[0]
+net (fo=13)                             0.671          4.539          net: u_game/rs[0],  rtl/sonar_game8.v(387)
+                                                                      pin: u_game/rs_reg[1]_syn_30.b[0]
+LUT3                x028y040z3          0.431    f     4.970       1  pin: u_game/rs_reg[1]_syn_30.f[0]
+net (fo=6)                              1.100          6.070          net: u_game/mute_pz,  rtl/sonar_game8.v(423)
+                                                                      pin: u_game/row_tid_b[22]_syn_454.b[0]
+LUT4                x029y044z1          0.333    f     6.403       2  pin: u_game/row_tid_b[22]_syn_454.f[0]
+net (fo=8)                              2.025          8.428          net: u_game/gst_reg[2]_syn_80,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_692.b[0]
+LUT5                x026y048z2          0.431    f     8.859       3  pin: u_game/gst_reg[2]_syn_692.f[0]
+net (fo=3)                              0.676          9.535          net: u_game/d_fa_b[9]_syn_2,  NOFILE(0)
+                                                                      pin: u_game/gst_reg[2]_syn_1003.d[0]
+LUT2                x023y046z0          0.205    r     9.740       4  pin: u_game/gst_reg[2]_syn_1003.f[0]
+net (fo=2)                              0.515         10.255          net: u_game/gst_reg[2]_syn_378,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[0]_syn_258.a[0]
+LUT4                x025y045z3          0.424    f    10.679       5  pin: u_game/gst_reg[0]_syn_258.f[0]
+net (fo=1)                              0.606         11.285          net: u_game/gst_reg[2]_syn_408,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_995.b[1]
+LUT3                x028y044z3          0.431    f    11.716       6  pin: u_game/gst_reg[2]_syn_995.f[1]
+net (fo=1)                              0.456         12.172          net: u_game/gst_reg[2]_syn_418,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_998.a[0]
+LUT4                x026y043z0          0.408    f    12.580       7  pin: u_game/gst_reg[2]_syn_998.f[0]
+net (fo=3)                              0.757         13.337          net: u_game/gst_reg[2]_syn_424,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_829.a[1]
+LUT5                x027y041z0          0.618    f    13.955       8  pin: u_game/gst_reg[2]_syn_829.fx[0]
+net (fo=5)                              1.226         15.181          net: u_game/gst_reg[2]_syn_433,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_897.a[1]
+LUT4                x031y039z2          0.424    f    15.605       9  pin: u_game/gst_reg[2]_syn_897.f[1]
+net (fo=4)                              0.689         16.294          net: u_game/gst_reg[2]_syn_437,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_904.d[1]
+LUT4                x034y037z3          0.262    r    16.556      10  pin: u_game/gst_reg[2]_syn_904.f[1]
+net (fo=4)                              0.750         17.306          net: u_game/mux1068_syn_11,  rtl/sonar_game8.v(1161)
+                                                                      pin: u_game/tmr_b[0]_syn_72.d[1]
+LUT3                x033y038z2          0.262    r    17.568      11  pin: u_game/tmr_b[0]_syn_72.f[1]
+net (fo=2)                              0.456         18.024          net: u_game/tmr_b[0]_syn_28,  NOFILE(0)
+                                                                      pin: u_game/tmr_b[0]_syn_74.d[1]
+LUT4                x033y035z1          0.205    r    18.229      12  pin: u_game/tmr_b[0]_syn_74.f[1]
+net (fo=3)                              0.814         19.043          net: u_game/tmr_b[0]_syn_32,  NOFILE(0)
+                                                                      pin: u_game/tmr_b[0]_syn_63.a[1]
+LUT5                x031y032z1          0.618    f    19.661      13  pin: u_game/tmr_b[0]_syn_63.fx[0]
+net (fo=2)                              1.008         20.669          net: u_game/tmr_b[0]_syn_34,  NOFILE(0)
+                                                                      pin: u_game/tmr_b[0]_syn_61.d[1]
+LUT4                x033y030z3          0.262    r    20.931      14  pin: u_game/tmr_b[0]_syn_61.f[1]
+net (fo=3)                              0.456         21.387          net: u_game/tmr_b[0]_syn_40,  NOFILE(0)
+                                                                      pin: u_game/tmr_reg[1]_syn_4.d[1]
+LUT2 (reg)          x033y030z1          0.314    r    21.701      15  net: u_game/tmr[1],  rtl/sonar_game8.v(377)
+--------------------------------------------------------------------  ---------------
+Arrival                                               21.701               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.493          1.493          pin: clk_syn_2.di
+net (fo=5074)                           1.853          3.346          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_game/tmr_reg[1]_syn_4.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.240         23.370               
+--------------------------------------------------------------------  ---------------
+Required                                              23.370               
+--------------------------------------------------------------------  ---------------
+Slack                                                  1.669               
+
+Slack               : 1.759ns
+Begin Point         : u_game/pz_q_reg_syn_19.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : u_game/tmr_reg[3]_syn_4.d[1] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk rising@20.000ns - clk rising@0.000ns }
+Data Path Delay     : 17.889ns (cell 5.831ns (32%), net 12.058ns (68%))
+Clock Skew          : 0.136ns
+Logic Level         : 15 ( LUT4=7  LUT5=3  LUT3=3  LUT2=2 )
+Max Fanout          : 13
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.660          1.660          pin: clk_syn_2.di
+net (fo=5074)                           2.062          3.722          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_game/pz_q_reg_syn_19.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x028y039z0          0.146    r     3.868          pin: u_game/pz_q_reg_syn_19.q[0]
+net (fo=13)                             0.671          4.539          net: u_game/rs[0],  rtl/sonar_game8.v(387)
+                                                                      pin: u_game/rs_reg[1]_syn_30.b[0]
+LUT3                x028y040z3          0.431    f     4.970       1  pin: u_game/rs_reg[1]_syn_30.f[0]
+net (fo=6)                              1.100          6.070          net: u_game/mute_pz,  rtl/sonar_game8.v(423)
+                                                                      pin: u_game/row_tid_b[22]_syn_454.b[0]
+LUT4                x029y044z1          0.333    f     6.403       2  pin: u_game/row_tid_b[22]_syn_454.f[0]
+net (fo=8)                              2.025          8.428          net: u_game/gst_reg[2]_syn_80,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_692.b[0]
+LUT5                x026y048z2          0.431    f     8.859       3  pin: u_game/gst_reg[2]_syn_692.f[0]
+net (fo=3)                              0.676          9.535          net: u_game/d_fa_b[9]_syn_2,  NOFILE(0)
+                                                                      pin: u_game/gst_reg[2]_syn_1003.d[0]
+LUT2                x023y046z0          0.205    r     9.740       4  pin: u_game/gst_reg[2]_syn_1003.f[0]
+net (fo=2)                              0.515         10.255          net: u_game/gst_reg[2]_syn_378,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[0]_syn_258.a[0]
+LUT4                x025y045z3          0.424    f    10.679       5  pin: u_game/gst_reg[0]_syn_258.f[0]
+net (fo=1)                              0.606         11.285          net: u_game/gst_reg[2]_syn_408,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_995.b[1]
+LUT3                x028y044z3          0.431    f    11.716       6  pin: u_game/gst_reg[2]_syn_995.f[1]
+net (fo=1)                              0.456         12.172          net: u_game/gst_reg[2]_syn_418,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_998.a[0]
+LUT4                x026y043z0          0.408    f    12.580       7  pin: u_game/gst_reg[2]_syn_998.f[0]
+net (fo=3)                              0.757         13.337          net: u_game/gst_reg[2]_syn_424,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_829.a[1]
+LUT5                x027y041z0          0.618    f    13.955       8  pin: u_game/gst_reg[2]_syn_829.fx[0]
+net (fo=5)                              1.226         15.181          net: u_game/gst_reg[2]_syn_433,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_897.a[1]
+LUT4                x031y039z2          0.424    f    15.605       9  pin: u_game/gst_reg[2]_syn_897.f[1]
+net (fo=4)                              0.689         16.294          net: u_game/gst_reg[2]_syn_437,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_904.d[1]
+LUT4                x034y037z3          0.262    r    16.556      10  pin: u_game/gst_reg[2]_syn_904.f[1]
+net (fo=4)                              0.750         17.306          net: u_game/mux1068_syn_11,  rtl/sonar_game8.v(1161)
+                                                                      pin: u_game/tmr_b[0]_syn_72.d[1]
+LUT3                x033y038z2          0.262    r    17.568      11  pin: u_game/tmr_b[0]_syn_72.f[1]
+net (fo=2)                              0.456         18.024          net: u_game/tmr_b[0]_syn_28,  NOFILE(0)
+                                                                      pin: u_game/tmr_b[0]_syn_74.d[1]
+LUT4                x033y035z1          0.205    r    18.229      12  pin: u_game/tmr_b[0]_syn_74.f[1]
+net (fo=3)                              0.814         19.043          net: u_game/tmr_b[0]_syn_32,  NOFILE(0)
+                                                                      pin: u_game/tmr_b[0]_syn_63.a[1]
+LUT5                x031y032z1          0.618    f    19.661      13  pin: u_game/tmr_b[0]_syn_63.fx[0]
+net (fo=2)                              1.008         20.669          net: u_game/tmr_b[0]_syn_34,  NOFILE(0)
+                                                                      pin: u_game/tmr_b[0]_syn_61.d[1]
+LUT4                x033y030z3          0.262    r    20.931      14  pin: u_game/tmr_b[0]_syn_61.f[1]
+net (fo=3)                              0.309         21.240          net: u_game/tmr_b[0]_syn_40,  NOFILE(0)
+                                                                      pin: u_game/tmr_reg[3]_syn_4.d[1]
+LUT2 (reg)          x033y029z3          0.371    r    21.611      15  net: u_game/tmr[3],  rtl/sonar_game8.v(377)
+--------------------------------------------------------------------  ---------------
+Arrival                                               21.611               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.493          1.493          pin: clk_syn_2.di
+net (fo=5074)                           1.853          3.346          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_game/tmr_reg[3]_syn_4.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.240         23.370               
+--------------------------------------------------------------------  ---------------
+Required                                              23.370               
+--------------------------------------------------------------------  ---------------
+Slack                                                  1.759               
+
+Slack               : 1.831ns
+Begin Point         : u_game/pz_q_reg_syn_19.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : u_game/cd_s_reg[4]_syn_33.mi[0] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk rising@20.000ns - clk rising@0.000ns }
+Data Path Delay     : 17.917ns (cell 5.790ns (32%), net 12.127ns (68%))
+Clock Skew          : 0.036ns
+Logic Level         : 14 ( LUT4=7  LUT5=4  LUT3=2  LUT2=1 )
+Max Fanout          : 13
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.660          1.660          pin: clk_syn_2.di
+net (fo=5074)                           2.062          3.722          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_game/pz_q_reg_syn_19.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x028y039z0          0.146    r     3.868          pin: u_game/pz_q_reg_syn_19.q[0]
+net (fo=13)                             0.671          4.539          net: u_game/rs[0],  rtl/sonar_game8.v(387)
+                                                                      pin: u_game/rs_reg[1]_syn_30.b[0]
+LUT3                x028y040z3          0.431    f     4.970       1  pin: u_game/rs_reg[1]_syn_30.f[0]
+net (fo=6)                              1.100          6.070          net: u_game/mute_pz,  rtl/sonar_game8.v(423)
+                                                                      pin: u_game/row_tid_b[22]_syn_454.b[0]
+LUT4                x029y044z1          0.333    f     6.403       2  pin: u_game/row_tid_b[22]_syn_454.f[0]
+net (fo=8)                              2.025          8.428          net: u_game/gst_reg[2]_syn_80,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_692.b[0]
+LUT5                x026y048z2          0.431    f     8.859       3  pin: u_game/gst_reg[2]_syn_692.f[0]
+net (fo=3)                              0.676          9.535          net: u_game/d_fa_b[9]_syn_2,  NOFILE(0)
+                                                                      pin: u_game/gst_reg[2]_syn_1003.d[0]
+LUT2                x023y046z0          0.205    r     9.740       4  pin: u_game/gst_reg[2]_syn_1003.f[0]
+net (fo=2)                              0.515         10.255          net: u_game/gst_reg[2]_syn_378,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[0]_syn_258.a[0]
+LUT4                x025y045z3          0.424    f    10.679       5  pin: u_game/gst_reg[0]_syn_258.f[0]
+net (fo=1)                              0.606         11.285          net: u_game/gst_reg[2]_syn_408,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_995.b[1]
+LUT3                x028y044z3          0.431    f    11.716       6  pin: u_game/gst_reg[2]_syn_995.f[1]
+net (fo=1)                              0.456         12.172          net: u_game/gst_reg[2]_syn_418,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_998.a[0]
+LUT4                x026y043z0          0.408    f    12.580       7  pin: u_game/gst_reg[2]_syn_998.f[0]
+net (fo=3)                              0.757         13.337          net: u_game/gst_reg[2]_syn_424,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_829.a[1]
+LUT5                x027y041z0          0.618    f    13.955       8  pin: u_game/gst_reg[2]_syn_829.fx[0]
+net (fo=5)                              1.226         15.181          net: u_game/gst_reg[2]_syn_433,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_897.a[1]
+LUT4                x031y039z2          0.424    f    15.605       9  pin: u_game/gst_reg[2]_syn_897.f[1]
+net (fo=4)                              0.689         16.294          net: u_game/gst_reg[2]_syn_437,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_904.d[1]
+LUT4                x034y037z3          0.262    r    16.556      10  pin: u_game/gst_reg[2]_syn_904.f[1]
+net (fo=4)                              0.471         17.027          net: u_game/mux1068_syn_11,  rtl/sonar_game8.v(1161)
+                                                                      pin: u_game/gst_reg[2]_syn_924.d[1]
+LUT4                x033y038z3          0.262    r    17.289      11  pin: u_game/gst_reg[2]_syn_924.f[1]
+net (fo=2)                              0.738         18.027          net: u_game/gst_reg[2]_syn_453,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_924.a[0]
+LUT4                x033y038z3          0.424    f    18.451      12  pin: u_game/gst_reg[2]_syn_924.f[0]
+net (fo=1)                              0.367         18.818          net: u_game/gst_reg[2]_syn_455,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_770.a[1]
+LUT5                x031y038z2          0.424    f    19.242      13  pin: u_game/gst_reg[2]_syn_770.f[1]
+net (fo=7)                              0.821         20.063          net: u_game/gst_reg[2]_syn_457,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[0]_syn_183.a[0]
+LUT5                x033y040z2          0.424    f    20.487      14  pin: u_game/gst_reg[0]_syn_183.f[0]
+net (fo=7)                              1.009         21.496          net: u_game/gst_reg[0]_syn_2,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/cd_s_reg[4]_syn_33.mi[0]
+reg                 x028y044z0          0.143    r    21.639          net: u_game/gst[0]_dup_383,  rtl/sonar_game8.v(276)
+--------------------------------------------------------------------  ---------------
+Arrival                                               21.639               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.493          1.493          pin: clk_syn_2.di
+net (fo=5074)                           1.853          3.346          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_game/cd_s_reg[4]_syn_33.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.340         23.470               
+--------------------------------------------------------------------  ---------------
+Required                                              23.470               
+--------------------------------------------------------------------  ---------------
+Slack                                                  1.831               
+
+Slack               : 2.116ns
+Begin Point         : u_game/pz_q_reg_syn_19.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : u_game/cd_s_reg[4]_syn_32.mi[0] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk rising@20.000ns - clk rising@0.000ns }
+Data Path Delay     : 17.604ns (cell 5.790ns (32%), net 11.814ns (68%))
+Clock Skew          : 0.064ns
+Logic Level         : 14 ( LUT4=7  LUT5=4  LUT3=2  LUT2=1 )
+Max Fanout          : 13
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.660          1.660          pin: clk_syn_2.di
+net (fo=5074)                           2.062          3.722          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_game/pz_q_reg_syn_19.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x028y039z0          0.146    r     3.868          pin: u_game/pz_q_reg_syn_19.q[0]
+net (fo=13)                             0.671          4.539          net: u_game/rs[0],  rtl/sonar_game8.v(387)
+                                                                      pin: u_game/rs_reg[1]_syn_30.b[0]
+LUT3                x028y040z3          0.431    f     4.970       1  pin: u_game/rs_reg[1]_syn_30.f[0]
+net (fo=6)                              1.100          6.070          net: u_game/mute_pz,  rtl/sonar_game8.v(423)
+                                                                      pin: u_game/row_tid_b[22]_syn_454.b[0]
+LUT4                x029y044z1          0.333    f     6.403       2  pin: u_game/row_tid_b[22]_syn_454.f[0]
+net (fo=8)                              2.025          8.428          net: u_game/gst_reg[2]_syn_80,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_692.b[0]
+LUT5                x026y048z2          0.431    f     8.859       3  pin: u_game/gst_reg[2]_syn_692.f[0]
+net (fo=3)                              0.676          9.535          net: u_game/d_fa_b[9]_syn_2,  NOFILE(0)
+                                                                      pin: u_game/gst_reg[2]_syn_1003.d[0]
+LUT2                x023y046z0          0.205    r     9.740       4  pin: u_game/gst_reg[2]_syn_1003.f[0]
+net (fo=2)                              0.515         10.255          net: u_game/gst_reg[2]_syn_378,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[0]_syn_258.a[0]
+LUT4                x025y045z3          0.424    f    10.679       5  pin: u_game/gst_reg[0]_syn_258.f[0]
+net (fo=1)                              0.606         11.285          net: u_game/gst_reg[2]_syn_408,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_995.b[1]
+LUT3                x028y044z3          0.431    f    11.716       6  pin: u_game/gst_reg[2]_syn_995.f[1]
+net (fo=1)                              0.456         12.172          net: u_game/gst_reg[2]_syn_418,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_998.a[0]
+LUT4                x026y043z0          0.408    f    12.580       7  pin: u_game/gst_reg[2]_syn_998.f[0]
+net (fo=3)                              0.757         13.337          net: u_game/gst_reg[2]_syn_424,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_829.a[1]
+LUT5                x027y041z0          0.618    f    13.955       8  pin: u_game/gst_reg[2]_syn_829.fx[0]
+net (fo=5)                              1.226         15.181          net: u_game/gst_reg[2]_syn_433,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_897.a[1]
+LUT4                x031y039z2          0.424    f    15.605       9  pin: u_game/gst_reg[2]_syn_897.f[1]
+net (fo=4)                              0.689         16.294          net: u_game/gst_reg[2]_syn_437,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_904.d[1]
+LUT4                x034y037z3          0.262    r    16.556      10  pin: u_game/gst_reg[2]_syn_904.f[1]
+net (fo=4)                              0.471         17.027          net: u_game/mux1068_syn_11,  rtl/sonar_game8.v(1161)
+                                                                      pin: u_game/gst_reg[2]_syn_924.d[1]
+LUT4                x033y038z3          0.262    r    17.289      11  pin: u_game/gst_reg[2]_syn_924.f[1]
+net (fo=2)                              0.738         18.027          net: u_game/gst_reg[2]_syn_453,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_924.a[0]
+LUT4                x033y038z3          0.424    f    18.451      12  pin: u_game/gst_reg[2]_syn_924.f[0]
+net (fo=1)                              0.367         18.818          net: u_game/gst_reg[2]_syn_455,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_770.a[1]
+LUT5                x031y038z2          0.424    f    19.242      13  pin: u_game/gst_reg[2]_syn_770.f[1]
+net (fo=7)                              0.821         20.063          net: u_game/gst_reg[2]_syn_457,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[0]_syn_183.a[0]
+LUT5                x033y040z2          0.424    f    20.487      14  pin: u_game/gst_reg[0]_syn_183.f[0]
+net (fo=7)                              0.696         21.183          net: u_game/gst_reg[0]_syn_2,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/cd_s_reg[4]_syn_32.mi[0]
+reg                 x031y044z0          0.143    r    21.326          net: u_game/gst[0]_dup_382,  rtl/sonar_game8.v(276)
+--------------------------------------------------------------------  ---------------
+Arrival                                               21.326               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.493          1.493          pin: clk_syn_2.di
+net (fo=5074)                           1.853          3.346          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_game/cd_s_reg[4]_syn_32.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.312         23.442               
+--------------------------------------------------------------------  ---------------
+Required                                              23.442               
+--------------------------------------------------------------------  ---------------
+Slack                                                  2.116               
+
+Slack               : 2.169ns
+Begin Point         : u_game/pz_q_reg_syn_19.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : u_game/tmr_reg[5]_syn_4.d[0] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk rising@20.000ns - clk rising@0.000ns }
+Data Path Delay     : 17.479ns (cell 5.767ns (32%), net 11.712ns (68%))
+Clock Skew          : 0.136ns
+Logic Level         : 15 ( LUT4=8  LUT3=3  LUT5=2  LUT2=2 )
+Max Fanout          : 13
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.660          1.660          pin: clk_syn_2.di
+net (fo=5074)                           2.062          3.722          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_game/pz_q_reg_syn_19.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x028y039z0          0.146    r     3.868          pin: u_game/pz_q_reg_syn_19.q[0]
+net (fo=13)                             0.671          4.539          net: u_game/rs[0],  rtl/sonar_game8.v(387)
+                                                                      pin: u_game/rs_reg[1]_syn_30.b[0]
+LUT3                x028y040z3          0.431    f     4.970       1  pin: u_game/rs_reg[1]_syn_30.f[0]
+net (fo=6)                              1.100          6.070          net: u_game/mute_pz,  rtl/sonar_game8.v(423)
+                                                                      pin: u_game/row_tid_b[22]_syn_454.b[0]
+LUT4                x029y044z1          0.333    f     6.403       2  pin: u_game/row_tid_b[22]_syn_454.f[0]
+net (fo=8)                              2.025          8.428          net: u_game/gst_reg[2]_syn_80,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_692.b[0]
+LUT5                x026y048z2          0.431    f     8.859       3  pin: u_game/gst_reg[2]_syn_692.f[0]
+net (fo=3)                              0.676          9.535          net: u_game/d_fa_b[9]_syn_2,  NOFILE(0)
+                                                                      pin: u_game/gst_reg[2]_syn_1003.d[0]
+LUT2                x023y046z0          0.205    r     9.740       4  pin: u_game/gst_reg[2]_syn_1003.f[0]
+net (fo=2)                              0.515         10.255          net: u_game/gst_reg[2]_syn_378,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[0]_syn_258.a[0]
+LUT4                x025y045z3          0.424    f    10.679       5  pin: u_game/gst_reg[0]_syn_258.f[0]
+net (fo=1)                              0.606         11.285          net: u_game/gst_reg[2]_syn_408,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_995.b[1]
+LUT3                x028y044z3          0.431    f    11.716       6  pin: u_game/gst_reg[2]_syn_995.f[1]
+net (fo=1)                              0.456         12.172          net: u_game/gst_reg[2]_syn_418,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_998.a[0]
+LUT4                x026y043z0          0.408    f    12.580       7  pin: u_game/gst_reg[2]_syn_998.f[0]
+net (fo=3)                              0.757         13.337          net: u_game/gst_reg[2]_syn_424,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_829.a[0]
+LUT5                x027y041z0          0.618    f    13.955       8  pin: u_game/gst_reg[2]_syn_829.fx[0]
+net (fo=5)                              1.226         15.181          net: u_game/gst_reg[2]_syn_433,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_897.a[1]
+LUT4                x031y039z2          0.424    f    15.605       9  pin: u_game/gst_reg[2]_syn_897.f[1]
+net (fo=4)                              0.689         16.294          net: u_game/gst_reg[2]_syn_437,  rtl/sonar_game8.v(764)
+                                                                      pin: u_game/gst_reg[2]_syn_904.d[1]
+LUT4                x034y037z3          0.262    r    16.556      10  pin: u_game/gst_reg[2]_syn_904.f[1]
+net (fo=4)                              0.750         17.306          net: u_game/mux1068_syn_11,  rtl/sonar_game8.v(1161)
+                                                                      pin: u_game/tmr_b[0]_syn_72.d[1]
+LUT3                x033y038z2          0.262    r    17.568      11  pin: u_game/tmr_b[0]_syn_72.f[1]
+net (fo=2)                              0.456         18.024          net: u_game/tmr_b[0]_syn_28,  NOFILE(0)
+                                                                      pin: u_game/tmr_b[0]_syn_74.a[0]
+LUT4                x033y035z1          0.408    f    18.432      12  pin: u_game/tmr_b[0]_syn_74.f[0]
+net (fo=1)                              0.515         18.947          net: u_game/tmr_b[9]_syn_17,  NOFILE(0)
+                                                                      pin: u_game/tmr_b[9]_syn_27.a[1]
+LUT4                x031y034z0          0.408    f    19.355      13  pin: u_game/tmr_b[9]_syn_27.f[1]
+net (fo=2)                              0.456         19.811          net: u_game/tmr_b[9]_syn_19,  NOFILE(0)
+                                                                      pin: u_game/tmr_b[9]_syn_29.d[1]
+LUT4                x031y031z1          0.205    r    20.016      14  pin: u_game/tmr_b[9]_syn_29.f[1]
+net (fo=5)                              0.814         20.830          net: u_game/tmr_b[9]_syn_21,  NOFILE(0)
+                                                                      pin: u_game/tmr_reg[5]_syn_4.d[0]
+LUT2 (reg)          x033y029z2          0.371    r    21.201      15  net: u_game/tmr[6],  rtl/sonar_game8.v(377)
+--------------------------------------------------------------------  ---------------
+Arrival                                               21.201               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.493          1.493          pin: clk_syn_2.di
+net (fo=5074)                           1.853          3.346          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_game/tmr_reg[5]_syn_4.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.240         23.370               
+--------------------------------------------------------------------  ---------------
+Required                                              23.370               
+--------------------------------------------------------------------  ---------------
+Slack                                                  2.169               
+
+
+Period Check
+----------------------------------------------------------------------------------------------------
+    Type       Setting(ns)      Required(ns)         Slack(ns)   Point
+--------------------------------------------------------------------------------
+    ERAM            20.000             3.400            16.600   u_ana/ramread3_syn_44.clkb
+    ERAM            20.000             3.400            16.600   u_ana/ramread3_syn_44.clka
+    ERAM            20.000             3.400            16.600   u_ana/ramread3_syn_6.clka
+    ERAM            20.000             3.400            16.600   u_ana/ramread3_syn_6.clkb
+    ERAM            20.000             3.400            16.600   u_ana/ramread3_syn_25.clka
+    ERAM            20.000             3.400            16.600   u_ana/ramread3_syn_25.clkb
+
+Min Paths
+----------------------------------------------------------------------------------------------------
+Slack               : 0.022ns
+Begin Point         : u_link/mux259_syn_140.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : u_pl/t_req_reg_syn_67.sr (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : removal
+Process             : fast
+Budget              : 0.000ns { clk rising@0.000ns - clk rising@0.000ns }
+Data Path Delay     : 0.420ns (cell 0.161ns (38%), net 0.259ns (62%))
+Clock Skew          : 0.045ns
+Logic Level         : 0
+Max Fanout          : 28
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.184          1.184          pin: clk_syn_2.di
+net (fo=5074)                           1.756          2.940          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_link/mux259_syn_140.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x011y062z2          0.109    f     3.049          pin: u_link/mux259_syn_140.q[0]
+net (fo=28)                             0.259          3.308          net: u_ana/rst_dup_228,  rtl/sonar_analyzer4.v(40)
+                                                                      pin: u_pl/t_req_reg_syn_67.sr
+reg                 x012y062z2          0.052    f     3.360               
+--------------------------------------------------------------------  ---------------
+Arrival                                                3.360               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.302          1.302          pin: clk_syn_2.di
+net (fo=5074)                           1.930          3.232          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_pl/t_req_reg_syn_67.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+removal                                 0.253          3.485               
+clock uncertainty                       0.100          3.585               
+clock pessimism                        -0.247          3.338               
+--------------------------------------------------------------------  ---------------
+Required                                               3.338               
+--------------------------------------------------------------------  ---------------
+Slack                                                  0.022               
+
+Slack               : 0.022ns
+Begin Point         : u_pl/add6_syn_194.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : u_pl/txt_pend_reg_syn_54.sr (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : removal
+Process             : fast
+Budget              : 0.000ns { clk rising@0.000ns - clk rising@0.000ns }
+Data Path Delay     : 0.420ns (cell 0.161ns (38%), net 0.259ns (62%))
+Clock Skew          : 0.045ns
+Logic Level         : 0
+Max Fanout          : 94
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.184          1.184          pin: clk_syn_2.di
+net (fo=5074)                           1.756          2.940          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_pl/add6_syn_194.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+ADDER (clk2q)       x012y066z2          0.109    f     3.049          pin: u_pl/add6_syn_194.q[0]
+net (fo=94)                             0.259          3.308          net: u_ana/rst_dup_232,  rtl/sonar_analyzer4.v(40)
+                                                                      pin: u_pl/txt_pend_reg_syn_54.sr
+reg                 x010y066z3          0.052    f     3.360               
+--------------------------------------------------------------------  ---------------
+Arrival                                                3.360               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.302          1.302          pin: clk_syn_2.di
+net (fo=5074)                           1.930          3.232          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_pl/txt_pend_reg_syn_54.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+removal                                 0.253          3.485               
+clock uncertainty                       0.100          3.585               
+clock pessimism                        -0.247          3.338               
+--------------------------------------------------------------------  ---------------
+Required                                               3.338               
+--------------------------------------------------------------------  ---------------
+Slack                                                  0.022               
+
+Slack               : 0.022ns
+Begin Point         : u_ui/mux173_syn_840.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : u_pl/pw_data_b[3]_syn_215.sr (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : removal
+Process             : fast
+Budget              : 0.000ns { clk rising@0.000ns - clk rising@0.000ns }
+Data Path Delay     : 0.420ns (cell 0.161ns (38%), net 0.259ns (62%))
+Clock Skew          : 0.045ns
+Logic Level         : 0
+Max Fanout          : 68
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.184          1.184          pin: clk_syn_2.di
+net (fo=5074)                           1.756          2.940          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_ui/mux173_syn_840.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x026y064z2          0.109    f     3.049          pin: u_ui/mux173_syn_840.q[0]
+net (fo=68)                             0.259          3.308          net: u_ana/rst_dup_262,  rtl/sonar_analyzer4.v(40)
+                                                                      pin: u_pl/pw_data_b[3]_syn_215.sr
+reg                 x027y064z2          0.052    f     3.360               
+--------------------------------------------------------------------  ---------------
+Arrival                                                3.360               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.302          1.302          pin: clk_syn_2.di
+net (fo=5074)                           1.930          3.232          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_pl/pw_data_b[3]_syn_215.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+removal                                 0.253          3.485               
+clock uncertainty                       0.100          3.585               
+clock pessimism                        -0.247          3.338               
+--------------------------------------------------------------------  ---------------
+Required                                               3.338               
+--------------------------------------------------------------------  ---------------
+Slack                                                  0.022               
+
+Slack               : 0.022ns
+Begin Point         : u_ui/mux173_syn_840.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : u_ui/m_page_reg_syn_42.sr (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : removal
+Process             : fast
+Budget              : 0.000ns { clk rising@0.000ns - clk rising@0.000ns }
+Data Path Delay     : 0.420ns (cell 0.161ns (38%), net 0.259ns (62%))
+Clock Skew          : 0.045ns
+Logic Level         : 0
+Max Fanout          : 68
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.184          1.184          pin: clk_syn_2.di
+net (fo=5074)                           1.756          2.940          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_ui/mux173_syn_840.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x026y064z2          0.109    f     3.049          pin: u_ui/mux173_syn_840.q[0]
+net (fo=68)                             0.259          3.308          net: u_ana/rst_dup_262,  rtl/sonar_analyzer4.v(40)
+                                                                      pin: u_ui/m_page_reg_syn_42.sr
+reg                 x027y064z3          0.052    f     3.360               
+--------------------------------------------------------------------  ---------------
+Arrival                                                3.360               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.302          1.302          pin: clk_syn_2.di
+net (fo=5074)                           1.930          3.232          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_ui/m_page_reg_syn_42.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+removal                                 0.253          3.485               
+clock uncertainty                       0.100          3.585               
+clock pessimism                        -0.247          3.338               
+--------------------------------------------------------------------  ---------------
+Required                                               3.338               
+--------------------------------------------------------------------  ---------------
+Slack                                                  0.022               
+
+Slack               : 0.022ns
+Begin Point         : u_ui/mux173_syn_840.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : u_ui/t_max[4]_syn_8.sr (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : removal
+Process             : fast
+Budget              : 0.000ns { clk rising@0.000ns - clk rising@0.000ns }
+Data Path Delay     : 0.420ns (cell 0.161ns (38%), net 0.259ns (62%))
+Clock Skew          : 0.045ns
+Logic Level         : 0
+Max Fanout          : 68
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.184          1.184          pin: clk_syn_2.di
+net (fo=5074)                           1.756          2.940          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_ui/mux173_syn_840.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x026y064z2          0.109    f     3.049          pin: u_ui/mux173_syn_840.q[0]
+net (fo=68)                             0.259          3.308          net: u_ana/rst_dup_262,  rtl/sonar_analyzer4.v(40)
+                                                                      pin: u_ui/t_max[4]_syn_8.sr
+reg                 x028y064z2          0.052    f     3.360               
+--------------------------------------------------------------------  ---------------
+Arrival                                                3.360               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.302          1.302          pin: clk_syn_2.di
+net (fo=5074)                           1.930          3.232          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_ui/t_max[4]_syn_8.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+removal                                 0.253          3.485               
+clock uncertainty                       0.100          3.585               
+clock pessimism                        -0.247          3.338               
+--------------------------------------------------------------------  ---------------
+Required                                               3.338               
+--------------------------------------------------------------------  ---------------
+Slack                                                  0.022               
+
+Slack               : 0.022ns
+Begin Point         : u_pl/add6_syn_194.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : u_pl/bcd_cnt_reg[3]_syn_10.sr (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : removal
+Process             : fast
+Budget              : 0.000ns { clk rising@0.000ns - clk rising@0.000ns }
+Data Path Delay     : 0.420ns (cell 0.161ns (38%), net 0.259ns (62%))
+Clock Skew          : 0.045ns
+Logic Level         : 0
+Max Fanout          : 94
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.184          1.184          pin: clk_syn_2.di
+net (fo=5074)                           1.756          2.940          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_pl/add6_syn_194.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+ADDER (clk2q)       x012y066z2          0.109    f     3.049          pin: u_pl/add6_syn_194.q[0]
+net (fo=94)                             0.259          3.308          net: u_ana/rst_dup_232,  rtl/sonar_analyzer4.v(40)
+                                                                      pin: u_pl/bcd_cnt_reg[3]_syn_10.sr
+reg                 x011y066z2          0.052    f     3.360               
+--------------------------------------------------------------------  ---------------
+Arrival                                                3.360               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.302          1.302          pin: clk_syn_2.di
+net (fo=5074)                           1.930          3.232          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_pl/bcd_cnt_reg[3]_syn_10.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+removal                                 0.253          3.485               
+clock uncertainty                       0.100          3.585               
+clock pessimism                        -0.247          3.338               
+--------------------------------------------------------------------  ---------------
+Required                                               3.338               
+--------------------------------------------------------------------  ---------------
+Slack                                                  0.022               
+
+Slack               : 0.022ns
+Begin Point         : u_link/mux259_syn_140.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : u_pl/bcd_d_reg[11]_syn_13.sr (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : removal
+Process             : fast
+Budget              : 0.000ns { clk rising@0.000ns - clk rising@0.000ns }
+Data Path Delay     : 0.420ns (cell 0.161ns (38%), net 0.259ns (62%))
+Clock Skew          : 0.045ns
+Logic Level         : 0
+Max Fanout          : 28
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.184          1.184          pin: clk_syn_2.di
+net (fo=5074)                           1.756          2.940          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_link/mux259_syn_140.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x011y062z2          0.109    f     3.049          pin: u_link/mux259_syn_140.q[0]
+net (fo=28)                             0.259          3.308          net: u_ana/rst_dup_228,  rtl/sonar_analyzer4.v(40)
+                                                                      pin: u_pl/bcd_d_reg[11]_syn_13.sr
+reg                 x012y062z3          0.052    f     3.360               
+--------------------------------------------------------------------  ---------------
+Arrival                                                3.360               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.302          1.302          pin: clk_syn_2.di
+net (fo=5074)                           1.930          3.232          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_pl/bcd_d_reg[11]_syn_13.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+removal                                 0.253          3.485               
+clock uncertainty                       0.100          3.585               
+clock pessimism                        -0.247          3.338               
+--------------------------------------------------------------------  ---------------
+Required                                               3.338               
+--------------------------------------------------------------------  ---------------
+Slack                                                  0.022               
+
+Slack               : 0.022ns
+Begin Point         : u_pl/add6_syn_194.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : u_pl/bcd_d_reg[12]_syn_7.sr (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : removal
+Process             : fast
+Budget              : 0.000ns { clk rising@0.000ns - clk rising@0.000ns }
+Data Path Delay     : 0.420ns (cell 0.161ns (38%), net 0.259ns (62%))
+Clock Skew          : 0.045ns
+Logic Level         : 0
+Max Fanout          : 94
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.184          1.184          pin: clk_syn_2.di
+net (fo=5074)                           1.756          2.940          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_pl/add6_syn_194.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+ADDER (clk2q)       x012y066z2          0.109    f     3.049          pin: u_pl/add6_syn_194.q[0]
+net (fo=94)                             0.259          3.308          net: u_ana/rst_dup_232,  rtl/sonar_analyzer4.v(40)
+                                                                      pin: u_pl/bcd_d_reg[12]_syn_7.sr
+reg                 x011y066z3          0.052    f     3.360               
+--------------------------------------------------------------------  ---------------
+Arrival                                                3.360               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.302          1.302          pin: clk_syn_2.di
+net (fo=5074)                           1.930          3.232          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_pl/bcd_d_reg[12]_syn_7.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+removal                                 0.253          3.485               
+clock uncertainty                       0.100          3.585               
+clock pessimism                        -0.247          3.338               
+--------------------------------------------------------------------  ---------------
+Required                                               3.338               
+--------------------------------------------------------------------  ---------------
+Slack                                                  0.022               
+
+Slack               : 0.022ns
+Begin Point         : u_ui/mux173_syn_840.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : u_ui/e_crc_reg[3]_syn_4.sr (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : removal
+Process             : fast
+Budget              : 0.000ns { clk rising@0.000ns - clk rising@0.000ns }
+Data Path Delay     : 0.420ns (cell 0.161ns (38%), net 0.259ns (62%))
+Clock Skew          : 0.045ns
+Logic Level         : 0
+Max Fanout          : 68
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.184          1.184          pin: clk_syn_2.di
+net (fo=5074)                           1.756          2.940          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_ui/mux173_syn_840.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x026y064z2          0.109    f     3.049          pin: u_ui/mux173_syn_840.q[0]
+net (fo=68)                             0.259          3.308          net: u_ana/rst_dup_262,  rtl/sonar_analyzer4.v(40)
+                                                                      pin: u_ui/e_crc_reg[3]_syn_4.sr
+reg                 x028y064z3          0.052    f     3.360               
+--------------------------------------------------------------------  ---------------
+Arrival                                                3.360               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.302          1.302          pin: clk_syn_2.di
+net (fo=5074)                           1.930          3.232          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_ui/e_crc_reg[3]_syn_4.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+removal                                 0.253          3.485               
+clock uncertainty                       0.100          3.585               
+clock pessimism                        -0.247          3.338               
+--------------------------------------------------------------------  ---------------
+Required                                               3.338               
+--------------------------------------------------------------------  ---------------
+Slack                                                  0.022               
+
+Slack               : 0.027ns
+Begin Point         : u_mic_front/lt7_syn_80.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : u_mic_front/b_pk_b1[8]_syn_6.sr (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : removal
+Process             : fast
+Budget              : 0.000ns { clk rising@0.000ns - clk rising@0.000ns }
+Data Path Delay     : 0.409ns (cell 0.161ns (39%), net 0.248ns (61%))
+Clock Skew          : 0.029ns
+Logic Level         : 0
+Max Fanout          : 37
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.184          1.184          pin: clk_syn_2.di
+net (fo=5074)                           1.756          2.940          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_mic_front/lt7_syn_80.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+ADDER (clk2q)       x009y020z0          0.109    f     3.049          pin: u_mic_front/lt7_syn_80.q[0]
+net (fo=37)                             0.248          3.297          net: u_ana/rst_dup_127,  rtl/sonar_analyzer4.v(40)
+                                                                      pin: u_mic_front/b_pk_b1[8]_syn_6.sr
+reg                 x009y021z3          0.052    f     3.349               
+--------------------------------------------------------------------  ---------------
+Arrival                                                3.349               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.302          1.302          pin: clk_syn_2.di
+net (fo=5074)                           1.930          3.232          net: clk_dup_1,  rtl/sonar_b7_top.v(93)
+                                                                      pin: u_mic_front/b_pk_b1[8]_syn_6.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+removal                                 0.253          3.485               
+clock uncertainty                       0.100          3.585               
+clock pessimism                        -0.263          3.322               
+--------------------------------------------------------------------  ---------------
+Required                                               3.322               
+--------------------------------------------------------------------  ---------------
+Slack                                                  0.027               
+
+
+Inter clock domain timing
+--------------------------------------------------
+
+IP timing
+--------------------------------------------------

@@ -1,0 +1,20 @@
+# Local tools and credentials
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Regenerable FPGA and simulation outputs
+build/
+build_corner/
+logs/
+*.log
+*.logw
+*.vvp
+*.vcd
+*.fst
+td_*.log

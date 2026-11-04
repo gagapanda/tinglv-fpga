@@ -1,0 +1,30 @@
+-----------------------------------------------------------
+| QoR metrics               |         value               |
+-----------------------------------------------------------
+| Timing                    |                             |
+|     Setup WNS             |         4837                |
+|     Setup TNS             |            0                |
+|     Num of violated S-EP  |            0                |
+|     FMAX                  |    65.950MHz                |
+|     SWNS path clock period |      20000ps                |
+|     Hold WNS              |          -11                |
+|     Hold TNS              |        -1881                |
+|     Num of violated H-EP  |          171                |
+-----------------------------------------------------------
+| Routing Resource          |                             |
+|     Wire length           |       957941                |
+-----------------------------------------------------------
+| Utilization               |                             |
+|     #slices               |         8279                |
+|     slices percentage     |       84.48%                |
+|     #RAMs                 |           29                |
+|     #DSPs                 |           26                |
+|     #DRAMHARDCON          |            0                |
+-----------------------------------------------------------
+| Congestion                |                             |
+|     Top 1% tile util      |           64                |
+|     Top 1% tile avg util  |       67.83%                |
+|     Over 100% util #tile  |            0                |
+-----------------------------------------------------------
+Report place stage QoR done.
+
